@@ -1,0 +1,30 @@
+package: chatbot
+version: '1.0.0'
+author: 'Redaxoagentur'
+supportpage: https://github.com/SharadVikramSingh/Radexo-Addons
+
+page:
+    title: 'translate:chatbot_title'
+    perm: chatbot[]
+    icon: rex-icon fa-comments
+    pjax: false
+    subpages:
+        answers:
+            title: 'translate:chatbot_answers'
+        questions:
+            title: 'translate:chatbot_questions'
+        settings:
+            title: 'translate:chatbot_settings'
+            perm: admin
+        ai:
+            title: 'translate:chatbot_ai'
+            perm: admin
+        help:
+            title: 'translate:chatbot_help'
+            itemclass: pull-right
+
+requires:
+    redaxo: ^5.18
+    php: '>=8.1'
+    packages:
+        structure: '>=2.11'

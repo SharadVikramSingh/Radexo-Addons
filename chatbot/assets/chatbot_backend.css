@@ -1,0 +1,62 @@
+/* Chatbot: backend */
+.cbb { max-width: 1100px }
+.cbb h3 { margin: 28px 0 12px; font-size: 18px; font-weight: 700 }
+.cbb small { display: block; margin-top: 4px; color: #5f6b7a; font-size: 12px }
+.cbb-box { margin-bottom: 16px; padding: 20px; border: 1px solid #dfe3e9; border-radius: 4px; background: #fff }
+.cbb-box > :last-child { margin-bottom: 0 }
+.cbb-cols { display: grid; gap: 0 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)) }
+.cbb-line { margin-bottom: 16px }
+.cbb-line label, .cbb-label, .cbb-try label { display: block; margin-bottom: 4px; font-weight: 700 }
+.cbb-check { display: block; margin: 0 0 8px; font-weight: 400; cursor: pointer }
+.cbb-big { font-size: 16px; font-weight: 700 }
+.cbb-short { max-width: 140px }
+.cbb-color { width: 90px; height: 40px; padding: 3px; border: 1px solid #c1c9d4; border-radius: 4px; background: #fff; cursor: pointer }
+.cbb summary { font-size: 16px; font-weight: 700; cursor: pointer }
+.cbb details[open] summary { margin-bottom: 14px }
+.cbb-actions { position: sticky; bottom: 0; z-index: 5; margin: 0; padding: 12px 0; background: #eef1f5 }
+.cbb-top { display: flex; flex-wrap: wrap; gap: 8px }
+.cbb-try > div:first-of-type { display: flex; flex-wrap: wrap; gap: 8px }
+.cbb-try input { flex: 1 1 260px }
+.cbb-try .form-control { width: auto }
+.cbb-reply { max-width: 640px; margin-top: 14px; padding: 12px 16px; border-radius: 4px 14px 14px 14px; background: #eff2f7 }
+.cbb-reply small { margin: 0 0 6px }
+.cbb-faq { display: grid; gap: 4px; max-height: 60vh; overflow-y: auto }
+.cbb-faq label { display: flex; gap: 10px; margin: 0; padding: 6px 0; font-weight: 400; cursor: pointer }
+.cbb-faq small { margin: 0 }
+.cbb-scroll { overflow-x: auto }
+.cbb-table { background: #fff }
+.cbb-table .is-off td:first-child { opacity: .6 }
+.cbb-table small { max-width: 640px }
+.cbb-nowrap { white-space: nowrap }
+.cbb-inline { display: inline-block }
+.cbb-empty { padding: 40px 20px; text-align: center }
+body.rex-theme-dark .cbb-box, body.rex-theme-dark .cbb-table { border-color: #3a4757; background: #202b35; color: #dfe5ec }
+body.rex-theme-dark .cbb small { color: #a9b5c3 }
+body.rex-theme-dark .cbb-reply { background: #33414f; color: #fff }
+body.rex-theme-dark .cbb-actions { background: transparent }
+@media (prefers-color-scheme: dark) {
+    body:not(.rex-theme-light) .cbb-box, body:not(.rex-theme-light) .cbb-table { border-color: #3a4757; background: #202b35; color: #dfe5ec }
+    body:not(.rex-theme-light) .cbb small { color: #a9b5c3 }
+    body:not(.rex-theme-light) .cbb-reply { background: #33414f; color: #fff }
+    body:not(.rex-theme-light) .cbb-actions { background: transparent }
+}
+
+.cbb-providers { display: grid; gap: 10px; margin: 0 0 16px; padding: 0; border: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)) }
+.cbb-providers legend { margin: 0 0 8px; border: 0; font-size: 16px; font-weight: 700 }
+.cbb-providers label { display: flex; gap: 9px; margin: 0; padding: 13px 14px; border: 1px solid #ccd3dc; border-radius: 4px; background: #fff; font-weight: 400; cursor: pointer }
+.cbb-providers label:hover { border-color: #4b9ad9 }
+.cbb-providers label:has(:checked) { border-color: #1f78c1; box-shadow: inset 0 0 0 1px #1f78c1; background: #eef6fd }
+.cbb-providers small { margin: 0 }
+.cbb-tag { margin: 0 2px 3px 0; padding: 2px 9px; border: 1px solid #c1c9d4; border-radius: 9px; background: #eef3f9; color: #1c4f7c; font: 12px/1.5 Consolas, Menlo, monospace }
+.cbb-tag:hover { background: #d9e8f6 }
+.cbb-note { padding: 10px 14px; border-left: 3px solid #4b9ad9; background: #eef6fd; color: #324050 }
+body.rex-theme-dark .cbb-providers label { border-color: #3a4757; background: #202b35; color: #dfe5ec }
+body.rex-theme-dark .cbb-providers label:has(:checked) { border-color: #4b9ad9; background: #2a3d50 }
+@media (prefers-color-scheme: dark) {
+    body:not(.rex-theme-light) .cbb-providers label { border-color: #3a4757; background: #202b35; color: #dfe5ec }
+    body:not(.rex-theme-light) .cbb-providers label:has(:checked) { border-color: #4b9ad9; background: #2a3d50 }
+}
+
+.cbb-new { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 9px; background: #ffe9b8; color: #5c4200; font-size: 12px }
+.cbb-drafts { border-left: 3px solid #e0a100 }
+.cbb-progress progress { width: min(100%, 260px); margin-right: 10px; vertical-align: middle }

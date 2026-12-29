@@ -2,12 +2,13 @@
 
 [Deutsch](README.md) · **English**
 
-Five AddOns that make working in the backend of [REDAXO](https://redaxo.org/) easier. Each AddOn works on its own.
+Six AddOns for [REDAXO](https://redaxo.org/): five make working in the backend easier, one answers visitor questions. Each AddOn works on its own.
 
 > **Use only with permission**, see [License](#license).
 
 | AddOn | What for? | Version | Guide | Download |
 |---|---|---|---|---|
+| **Chatbot** (`chatbot`) | Answers visitor questions with prepared answers and, if you like, also with AI (Claude, ChatGPT, Gemini, Mistral or others) | 1.0.0 | [Read](chatbot/README.en.md) | [ZIP](downloads/chatbot.zip) |
 | **Forms** (`form_builder`) | Build forms by clicking, with file upload, saved messages, email templates and a mail test | 1.2.0 | [Read](form_builder/README.en.md) | [ZIP](downloads/form_builder.zip) |
 | **Field Builder** (`field_builder`) | Build your own sections from fields, similar to ACF in WordPress | 1.2.0 | [Read](field_builder/README.en.md) | [ZIP](downloads/field_builder.zip) |
 | **Section Picker** (`section_picker`) | A popup with preview images instead of the plain "Add slice" list | 1.1.0 | [Read](section_picker/README.en.md) | [ZIP](downloads/section_picker.zip) |
@@ -15,6 +16,10 @@ Five AddOns that make working in the backend of [REDAXO](https://redaxo.org/) ea
 | **AddOn Download** (`addon_zip`) | Download installed AddOns as a ZIP file | 1.1.0 | [Read](addon_zip/README.en.md) | [ZIP](downloads/addon_zip.zip) |
 
 ## What it looks like
+
+**Chatbot**: answers with the texts of your own website
+
+![Chatbot on the website](chatbot/assets/help/chat-en.webp)
 
 **Forms**: set up fields, file upload and emails without programming
 
@@ -34,6 +39,7 @@ Five AddOns that make working in the backend of [REDAXO](https://redaxo.org/) ea
 - PHP 8.1 or newer
 - Forms: AddOn **PHPMailer** 2.10 or newer
 - Field Builder: AddOn **MForm** 9
+- Chatbot: for AI answers your own key (API key) from the chosen provider, otherwise nothing
 - AddOn Download: PHP extension **zip**
 
 ## Install

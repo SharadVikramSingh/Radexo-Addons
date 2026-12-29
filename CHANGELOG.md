@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- **chatbot 1.0.0**: neu / new
 - **Alle AddOns / all AddOns**: Hilfe mit Bildern auf Deutsch und Englisch / help with pictures in German and English
 - Lizenz: Nutzung nur mit Erlaubnis (ersetzt MIT) / license: use only with permission (replaces MIT)
 - **form_builder 1.2.0**: E-Mail-Vorlagen mit Vorschau (seit 1.1.0) / email templates with preview (since 1.1.0)
