@@ -7,7 +7,7 @@ class chatbot_ai
     public const PROVIDERS = [
         'anthropic' => ['name' => 'Claude', 'company' => 'Anthropic', 'url' => 'https://api.anthropic.com/v1', 'keys' => 'https://platform.claude.com/', 'prices' => 'https://claude.com/pricing', 'models' => ['claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5']],
         'openai' => ['name' => 'ChatGPT', 'company' => 'OpenAI', 'url' => 'https://api.openai.com/v1', 'keys' => 'https://platform.openai.com/api-keys', 'prices' => 'https://developers.openai.com/api/docs/pricing', 'models' => ['gpt-6.2-sol', 'gpt-6-luna', 'gpt-6.3-astra']],
-        'gemini' => ['name' => 'Gemini', 'company' => 'Google', 'url' => 'https://generativelanguage.googleapis.com/v1beta/openai', 'keys' => 'https://aistudio.google.com/apikey', 'prices' => 'https://aistudio.google.com/docs/pricing', 'models' => ['gemini-3.8-flash', 'gemini-3.5-flash-lite']],
+        'gemini' => ['name' => 'Gemini', 'company' => 'Google', 'url' => 'https://generativelanguage.googleapis.com/v1beta/openai', 'keys' => 'https://aistudio.google.com/apikey', 'prices' => 'https://aistudio.google.com/docs/pricing', 'models' => ['gemini-3.5-flash-lite', 'gemini-3.8-flash']],
         'mistral' => ['name' => 'Mistral', 'company' => 'Mistral AI', 'url' => 'https://api.mistral.ai/v1', 'keys' => 'https://console.mistral.ai/', 'prices' => 'https://mistral.ai/pricing/', 'models' => ['mistral-medium-latest', 'mistral-small-latest']],
         // every service with an "OpenAI compatible" interface, also an own server
         'custom' => ['name' => '', 'company' => '', 'url' => '', 'keys' => '', 'prices' => '', 'models' => []],
@@ -119,9 +119,9 @@ class chatbot_ai
     }
 
     /** @param array<string, mixed> $request */
-    private static function ask(array $request): ?string
+    private static function ask(array $request, int $seconds = 25): ?string
     {
-        $data = self::send('POST', 'anthropic' === self::provider() ? '/messages' : '/chat/completions', $request);
+        $data = self::send('POST', 'anthropic' === self::provider() ? '/messages' : '/chat/completions', $request, $seconds);
         if (null === $data) {
             return null;
         }
@@ -219,6 +219,11 @@ class chatbot_ai
                 ['role' => 'user', 'content' => $content],
             ]];
 
+            // short answers from given texts need little thinking, and visitors are waiting
+            if (preg_match('/^(gemini-(\d|flash|pro|helium)|gpt-6-luna$|gpt-6\.2-sol$)/', $model)) {
+                $request['reasoning_effort'] = 'low';
+            }
+
             return $openai ? $request + ['store' => false] : $request;
         }
         $request = ['model' => $model, 'max_tokens' => $max, 'system' => $system, 'messages' => [['role' => 'user', 'content' => $content]]];
@@ -258,7 +263,7 @@ class chatbot_ai
             . 'If the page has nothing new that visitors would ask, for example legal texts, reply with exactly ' . self::NOTHING . '.';
         $content = "<known>\n" . self::material(implode("\n", $known)) . "\n</known>\n\n<page title=\"" . rex_escape($page['article']->getName()) . "\">\n" . self::material(mb_substr(trim($page['text']), 0, 15000)) . "\n</page>";
         rex_config::remove('chatbot', 'ai_problem');
-        $text = self::ask(self::build($system, $content, 6000));
+        $text = self::ask(self::build($system, $content, 6000), 80);
         if (null === $text) {
             return rex_config::get('chatbot', 'ai_problem') ? null : 0;
         }
@@ -295,7 +300,7 @@ class chatbot_ai
         foreach ($data['data'] ?? [] as $item) {
             $id = (string) preg_replace('~^models/~', '', (string) ($item['id'] ?? ''));
             // models for pictures, sound and search cannot write answers
-            if ('' !== $id && !preg_match('/embed|tts|whisper|dall-e|image|imagen|audio|voxtral|moderation|realtime|transcribe|translate|veo|sora|lyria|ocr|live|robotics|computer-use|babbage|davinci/i', $id)) {
+            if ('' !== $id && !preg_match('/embed|tts|whisper|dall-e|image|imagen|audio|voxtral|moderation|realtime|transcribe|translate|veo|sora|lyria|ocr|live|robotics|computer-use|babbage|davinci|banana|^aqa$|genie|deep-research|antigravity|omni/i', $id)) {
                 $models[] = mb_substr($id, 0, 120);
             }
         }
@@ -312,37 +317,34 @@ class chatbot_ai
      * @param array<string, mixed>|null $body
      * @return array<string, mixed>|null
      */
-    private static function send(string $method, string $path, ?array $body = null): ?array
+    private static function send(string $method, string $path, ?array $body = null, int $seconds = 25): ?array
     {
         // for tests with an own server
         $url = (string) rex_extension::registerPoint(new rex_extension_point('CHATBOT_AI_URL', self::url(), ['provider' => self::provider()]));
+        $key = self::key(self::provider());
+        $headers = ['Content-Type' => 'application/json'];
+        if ('anthropic' === self::provider()) {
+            $headers += ['x-api-key' => $key, 'anthropic-version' => '2026-10-21'];
+        } elseif ('' !== $key) {
+            $headers['Authorization'] = 'Bearer ' . $key;
+        }
+        if (isset($body['fallbacks'])) {
+            $headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+        }
         try {
-            $socket = rex_socket::factoryUrl($url . $path)
-                ->setTimeout(40)
-                ->addHeader('Content-Type', 'application/json');
-            $key = self::key(self::provider());
-            if ('anthropic' === self::provider()) {
-                $socket->addHeader('x-api-key', $key)->addHeader('anthropic-version', '2026-10-21');
-            } elseif ('' !== $key) {
-                $socket->addHeader('Authorization', 'Bearer ' . $key);
-            }
-            if (isset($body['fallbacks'])) {
-                $socket->addHeader('anthropic-beta', 'server-side-fallback-2026-07-01');
-            }
-            $response = 'POST' === $method ? $socket->doPost(json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)) : $socket->doGet();
-            $data = json_decode($response->getBody(), true);
+            [$status, $text] = self::transfer($method, $url . $path, $headers, $body ? json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) : '', $seconds);
         } catch (rex_socket_exception $e) {
             self::problem('no connection: ' . $e->getMessage());
 
             return null;
         }
-        if (!$response->isOk() || !is_array($data)) {
+        $data = json_decode($text, true);
+        if ($status < 200 || $status > 299 || !is_array($data)) {
             // the providers describe errors in different ways
             $error = $data['error'] ?? $data[0]['error'] ?? $data ?? [];
             $message = is_array($error) ? ($error['message'] ?? $error['detail'] ?? '') : $error;
             $message = is_string($message) ? $message : (string) json_encode($message);
-            $key = self::key(self::provider());
-            self::problem('status ' . $response->getStatusCode() . ': ' . mb_substr('' !== $key ? str_replace($key, '***', $message) : $message, 0, 300));
+            self::problem('status ' . $status . ': ' . mb_substr('' !== $key ? str_replace($key, '***', $message) : $message, 0, 300));
 
             return null;
         }
@@ -351,6 +353,43 @@ class chatbot_ai
         }
 
         return $data;
+    }
+
+    /**
+     * cURL stops for sure after the given time. rex_socket only limits every single step and is used if cURL is missing.
+     *
+     * @param array<string, string> $headers
+     * @throws rex_socket_exception
+     * @return array{int, string} status and content
+     */
+    private static function transfer(string $method, string $url, array $headers, string $body, int $seconds): array
+    {
+        if (function_exists('curl_init')) {
+            $curl = curl_init($url);
+            curl_setopt_array($curl, [
+                CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_TIMEOUT => $seconds, CURLOPT_ENCODING => '', CURLOPT_FOLLOWLOCATION => false,
+                CURLOPT_HTTPHEADER => array_map(static fn ($name, $value) => $name . ': ' . str_replace(["\r", "\n"], '', $value), array_keys($headers), $headers),
+            ] + ('POST' === $method ? [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body] : []));
+            if ($proxy = rex::getProperty('socket_proxy')) {
+                curl_setopt($curl, CURLOPT_PROXY, $proxy);
+            }
+            $text = curl_exec($curl);
+            $error = curl_errno($curl);
+            if (is_string($text) && !$error) {
+                return [(int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE), $text];
+            }
+            // 60 and 77: cURL has no list of certificates on this server, rex_socket may have one
+            if (!in_array($error, [60, 77], true)) {
+                throw new rex_socket_exception(28 === $error ? "no answer within $seconds seconds" : curl_error($curl));
+            }
+        }
+        $socket = rex_socket::factoryUrl($url)->setTimeout($seconds);
+        foreach ($headers as $name => $value) {
+            $socket->addHeader($name, $value);
+        }
+        $response = 'POST' === $method ? $socket->doPost($body) : $socket->doGet();
+
+        return [(int) $response->getStatusCode(), $response->getBody()];
     }
 
     /** Shown on the page "AI" of the AddOn; visitors only see the contact options. */

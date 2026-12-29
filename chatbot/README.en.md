@@ -36,7 +36,7 @@ Answers visitor questions in a chat window on the website. First with your prepa
 How the chatbot decides:
 
 - If one answer clearly fits, it is shown.
-- If several are possible, visitors choose.
+- If several are possible, visitors choose. If they have already agreed to AI, it answers right away.
 - If nothing fits, it offers the contact page and WhatsApp, or the AI if it is switched on.
 
 ## Visitor questions
@@ -83,6 +83,7 @@ Good to know:
 - It receives the question, the last messages of the chat and matching texts of public pages, and is told to use nothing else. Mistakes are still possible. AI answers are marked and listed under **Visitor questions**.
 - Gemini: with the free access, Google uses the questions for its own products. Use the paid access for a public website.
 - Claude: if the model declines a harmless question by mistake, a second model answers automatically with Opus and Sonnet. With Opus 5.6, Anthropic stores requests for 30 days.
+- If there is no answer after 25 seconds, the visitor sees the contact options. If a model is often slow or overloaded, choose a smaller one. The page **AI** shows the reason.
 - The daily limit protects against high costs.
 
 ## Privacy

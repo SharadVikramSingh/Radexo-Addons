@@ -255,6 +255,8 @@ class chatbot
             return ['type' => 'greeting', 'html' => self::html($texts['greeting'])];
         }
 
+        $agreed = chatbot_ai::ready() && $aiConsent === chatbot_ai::consent();
+        $similar = null;
         if (!$askAi) {
             if (preg_match('/^(hi|hey|hallo|hello|moin|servus|guten (tag|morgen|abend)|good (morning|afternoon|evening))\W*$/iu', $question)) {
                 return ['type' => 'greeting', 'html' => self::html($texts['greeting'])];
@@ -275,13 +277,17 @@ class chatbot
                 }
             }
             if ($choices) {
-                return $done('choice', ['type' => 'choice', 'html' => self::html(self::fixed('choose', $clang)), 'choices' => $choices]);
+                $similar = ['type' => 'choice', 'html' => self::html(self::fixed('choose', $clang)), 'choices' => $choices];
+                // after a yes to AI answers there is no need to choose from similar questions first
+                if (!$agreed) {
+                    return $done('choice', $similar);
+                }
             }
         }
 
         if (chatbot_ai::ready()) {
             // nothing leaves the website before the visitor has agreed
-            if ($aiConsent !== chatbot_ai::consent()) {
+            if (!$agreed) {
                 return ['type' => 'ask_ai', 'consent' => chatbot_ai::consent(), 'html' => self::html(str_replace('{provider}', chatbot_ai::company(), $texts['ai_ask'])), 'more' => self::links($clang)];
             }
             if (self::count("result IN ('ai', 'ai_none')", [], 86400) < (int) self::setting('ai_day')) {
@@ -290,11 +296,11 @@ class chatbot
                     return $done('ai', ['type' => 'ai', 'html' => self::html($text, true), 'links' => []], $text);
                 }
 
-                return $done('ai_none', ['type' => 'none', 'html' => self::html($texts['fallback']), 'links' => self::links($clang)]);
+                return $done('ai_none', $similar ?? ['type' => 'none', 'html' => self::html($texts['fallback']), 'links' => self::links($clang)]);
             }
         }
 
-        return $done('none', ['type' => 'none', 'html' => self::html($texts['fallback']), 'links' => self::links($clang)]);
+        return $done($similar ? 'choice' : 'none', $similar ?? ['type' => 'none', 'html' => self::html($texts['fallback']), 'links' => self::links($clang)]);
     }
 
     /** @param array<string, mixed> $answer */

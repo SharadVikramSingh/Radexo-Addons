@@ -36,7 +36,7 @@ Beantwortet Fragen der Besucher in einem Chat-Fenster auf der Website. Zuerst mi
 So entscheidet der Chatbot:
 
 - Passt eine Antwort sicher, wird sie gezeigt.
-- Kommen mehrere infrage, wählen Besucher selbst.
+- Kommen mehrere infrage, wählen Besucher selbst. Haben sie der KI schon zugestimmt, antwortet diese gleich.
 - Passt nichts, bietet er Kontaktseite und WhatsApp an, oder die KI, wenn sie eingeschaltet ist.
 
 ## Fragen der Besucher
@@ -83,6 +83,7 @@ Gut zu wissen:
 - Sie bekommt die Frage, die letzten Nachrichten des Chats und passende Texte öffentlicher Seiten und soll nichts anderes verwenden. Trotzdem sind Fehler möglich. KI-Antworten sind gekennzeichnet und stehen unter **Fragen der Besucher**.
 - Gemini: Beim kostenlosen Zugang verwendet Google die Fragen für eigene Produkte. Nehmen Sie für eine öffentliche Website den bezahlten Zugang.
 - Claude: Lehnt das Modell eine harmlose Frage irrtümlich ab, antwortet bei Opus und Sonnet automatisch ein zweites Modell. Bei Opus 5.6 speichert Anthropic Anfragen 30 Tage.
+- Kommt nach 25 Sekunden keine Antwort, sieht der Besucher die Kontaktmöglichkeiten. Ist ein Modell oft langsam oder überlastet, wählen Sie ein kleineres. Den Grund zeigt die Seite **KI**.
 - Das Tageslimit schützt vor hohen Kosten.
 
 ## Datenschutz

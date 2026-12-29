@@ -8,7 +8,7 @@ Sechs AddOns für [REDAXO](https://redaxo.org/): fünf machen die Arbeit im Back
 
 | AddOn | Wofür? | Version | Anleitung | Download |
 |---|---|---|---|---|
-| **Chatbot** (`chatbot`) | Beantwortet Fragen der Besucher mit fertigen Antworten, auf Wunsch zusätzlich mit KI (Claude, ChatGPT, Gemini, Mistral oder andere) | 1.0.0 | [Lesen](chatbot/README.de.md) | [ZIP](downloads/chatbot.zip) |
+| **Chatbot** (`chatbot`) | Beantwortet Fragen der Besucher mit fertigen Antworten, auf Wunsch zusätzlich mit KI (Claude, ChatGPT, Gemini, Mistral oder andere) | 1.0.1 | [Lesen](chatbot/README.de.md) | [ZIP](downloads/chatbot.zip) |
 | **Formulare** (`form_builder`) | Formulare zusammenklicken, mit Datei-Upload, gespeicherten Nachrichten, E-Mail-Vorlagen und Mail-Test | 1.2.0 | [Lesen](form_builder/README.de.md) | [ZIP](downloads/form_builder.zip) |
 | **Field Builder** (`field_builder`) | Eigene Abschnitte aus Feldern zusammenklicken, ähnlich wie ACF in WordPress | 1.2.0 | [Lesen](field_builder/README.de.md) | [ZIP](downloads/field_builder.zip) |
 | **Abschnitt-Auswahl** (`section_picker`) | Popup mit Vorschaubildern statt der einfachen Liste bei „Block hinzufügen“ | 1.1.0 | [Lesen](section_picker/README.de.md) | [ZIP](downloads/section_picker.zip) |

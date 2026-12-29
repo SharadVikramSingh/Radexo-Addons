@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- **chatbot 1.0.1**: schnellere KI-Antworten, feste Wartezeit von höchstens 25 Sekunden, KI antwortet nach der Zustimmung direkt / faster AI answers, waiting time limited to 25 seconds, AI answers directly after consent
 - **chatbot 1.0.0**: neu / new
 - **Alle AddOns / all AddOns**: Hilfe mit Bildern auf Deutsch und Englisch / help with pictures in German and English
 - Lizenz: Nutzung nur mit Erlaubnis (ersetzt MIT) / license: use only with permission (replaces MIT)

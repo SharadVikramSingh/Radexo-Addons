@@ -8,7 +8,7 @@ Six AddOns for [REDAXO](https://redaxo.org/): five make working in the backend e
 
 | AddOn | What for? | Version | Guide | Download |
 |---|---|---|---|---|
-| **Chatbot** (`chatbot`) | Answers visitor questions with prepared answers and, if you like, also with AI (Claude, ChatGPT, Gemini, Mistral or others) | 1.0.0 | [Read](chatbot/README.en.md) | [ZIP](downloads/chatbot.zip) |
+| **Chatbot** (`chatbot`) | Answers visitor questions with prepared answers and, if you like, also with AI (Claude, ChatGPT, Gemini, Mistral or others) | 1.0.1 | [Read](chatbot/README.en.md) | [ZIP](downloads/chatbot.zip) |
 | **Forms** (`form_builder`) | Build forms by clicking, with file upload, saved messages, email templates and a mail test | 1.2.0 | [Read](form_builder/README.en.md) | [ZIP](downloads/form_builder.zip) |
 | **Field Builder** (`field_builder`) | Build your own sections from fields, similar to ACF in WordPress | 1.2.0 | [Read](field_builder/README.en.md) | [ZIP](downloads/field_builder.zip) |
 | **Section Picker** (`section_picker`) | A popup with preview images instead of the plain "Add slice" list | 1.1.0 | [Read](section_picker/README.en.md) | [ZIP](downloads/section_picker.zip) |
