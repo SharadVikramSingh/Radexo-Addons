@@ -1,0 +1,10 @@
+{"field_builder":1,"groups":[{"name":"team_example","title":"Team (Example)","description":"Example: heading, short text and any number of people with photo.","auto":true,
+"fields":[
+{"uid":"teamex0001","type":"text","label":"Title","name":"title","required":true},
+{"uid":"teamex0002","type":"textarea","label":"Intro","name":"intro"},
+{"uid":"teamex0003","type":"repeater","label":"People","name":"people","button":"Add person","fields":[
+{"uid":"teamex0004","type":"image","label":"Photo","name":"photo"},
+{"uid":"teamex0005","type":"text","label":"Name","name":"name","width":50},
+{"uid":"teamex0006","type":"text","label":"Job","name":"job","width":50},
+{"uid":"teamex0007","type":"link","label":"Profile","name":"profile"}]}],
+"template":"<section class=\"light-surface section-pad\"><div class=\"wrapper\">\n    <?php the_field('title', '<h2>', '</h2>') ?>\n    <?php the_field('intro', '<p>', '</p>') ?>\n    <?php if (have_rows('people')): ?>\n    <div style=\"display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))\">\n        <?php while (have_rows('people')): the_row() ?>\n        <div>\n            <?php the_sub_field('photo') ?>\n            <?php the_sub_field('name', '<h3>', '</h3>') ?>\n            <?php the_sub_field('job', '<p>', '</p>') ?>\n            <?php the_sub_field('profile', '<a class=\"button\" href=\"', '\">Profile</a>') ?>\n        </div>\n        <?php endwhile ?>\n    </div>\n    <?php endif ?>\n</div></section>"}]}

@@ -1,0 +1,13 @@
+/* only pictures in the page itself; menus, popups and the previews of the Section Picker stay as they are */
+html[data-image-view=small] .rex-page-main :is(img, video, svg):not(.sp-box *, .sp-table *, .sp-edit-image *, .addon-help *) { max-width: var(--image-view-size) !important; max-height: var(--image-view-size) !important; object-fit: contain }
+html[data-image-view=small] .rex-page-main .rex-slice :is(img, video):not(.sp-box *, .sp-table *, .sp-edit-image *, .addon-help *) { width: auto !important; height: auto !important }
+html[data-image-view=hide] .rex-page-main :is(img, video, svg):not(.sp-box *, .sp-table *, .sp-edit-image *, .addon-help *) { display: none !important }
+
+.image-view-switch { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 24px; color: #fff; background: #283542; box-shadow: 0 4px 18px rgba(0, 0, 0, .32); font-size: 13px }
+.image-view-switch[hidden] { display: none }
+.image-view-switch .rex-icon { margin: 0 6px 0 10px }
+.image-view-switch button { height: 32px; padding: 0 14px; border: 0; border-radius: 16px; color: inherit; background: none; font: inherit; cursor: pointer }
+.image-view-switch button:hover { background: rgba(255, 255, 255, .16) }
+.image-view-switch button[aria-pressed=true] { color: #fff; background: #3270b0 }
+.image-view-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px }
+@media print { .image-view-switch { display: none } }

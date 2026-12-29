@@ -1,0 +1,27 @@
+package: section_picker
+version: '1.1.0'
+author: 'Redaxoagentur'
+supportpage: https://github.com/SharadVikramSingh/Radexo-Addons
+
+page:
+    title: 'translate:section_picker_title'
+    perm: section_picker[]
+    icon: rex-icon fa-th-large
+    pjax: false
+    subpages:
+        sections:
+            title: 'translate:section_picker_sections'
+            icon: rex-icon fa-picture-o
+        design:
+            title: 'translate:section_picker_design'
+            icon: rex-icon fa-paint-brush
+        help:
+            title: 'translate:section_picker_help'
+            itemclass: pull-right
+
+requires:
+    redaxo: ^5.18
+    php: '>=8.1'
+    packages:
+        structure/content: '>=2.1'
+        mediapool: '>=2.10'

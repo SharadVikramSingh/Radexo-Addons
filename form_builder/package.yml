@@ -1,0 +1,32 @@
+package: form_builder
+version: '1.2.0'
+author: 'Redaxoagentur'
+supportpage: https://github.com/SharadVikramSingh/Radexo-Addons
+
+page:
+    title: 'translate:form_builder_title'
+    perm: form_builder[]
+    icon: rex-icon fa-envelope
+    pjax: false
+    subpages:
+        messages:
+            title: 'translate:form_builder_messages'
+        forms:
+            title: 'translate:form_builder_forms'
+            perm: admin
+        templates:
+            title: 'translate:form_builder_templates'
+            perm: admin
+        check:
+            title: 'translate:form_builder_check'
+            perm: admin
+        help:
+            title: 'translate:form_builder_help'
+            itemclass: pull-right
+
+requires:
+    redaxo: ^5.18
+    php: '>=8.1'
+    packages:
+        structure/content: '>=2.1'
+        phpmailer: '>=2.10'

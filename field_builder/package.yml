@@ -1,0 +1,30 @@
+package: field_builder
+version: '1.2.0'
+author: 'Redaxoagentur'
+supportpage: https://github.com/SharadVikramSingh/Radexo-Addons
+
+page:
+    title: 'translate:field_builder_title'
+    perm: admin
+    icon: rex-icon fa-list-alt
+    pjax: false
+    subpages:
+        groups:
+            title: 'translate:field_builder_groups'
+        transfer:
+            title: 'translate:field_builder_transfer'
+        help:
+            title: 'translate:field_builder_help'
+            itemclass: pull-right
+
+requires:
+    redaxo: ^5.18
+    php: '>=8.1'
+    packages:
+        structure/content: '>=2.1'
+        mediapool: '>=2.10'
+        mform: '^9.0'
+
+default_config:
+    wrapper_start: '<section class="light-surface section-pad"><div class="wrapper">'
+    wrapper_end: '</div></section>'

@@ -1,0 +1,22 @@
+package: addon_zip
+version: '1.1.0'
+author: 'Redaxoagentur'
+supportpage: https://github.com/SharadVikramSingh/Radexo-Addons
+
+page:
+    title: 'translate:addon_zip_title'
+    perm: admin
+    icon: rex-icon fa-download
+    pjax: false
+    subpages:
+        list:
+            title: 'translate:addon_zip_list'
+        help:
+            title: 'translate:addon_zip_help'
+            itemclass: pull-right
+
+requires:
+    redaxo: ^5.18
+    php:
+        version: '>=8.1'
+        extensions: [zip]

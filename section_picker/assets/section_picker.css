@@ -1,0 +1,73 @@
+/* popup and sample */
+.sp-box { overflow: hidden; border-radius: calc(var(--sp-radius) + 4px); color: var(--sp-card-text); background: var(--sp-popup-bg); font-size: 14px; line-height: 1.45 }
+.sp-box *, .sp-box *::before { box-sizing: border-box }
+.sp-dialog { width: min(1320px, calc(100vw - 48px)); max-width: none; height: min(880px, calc(100vh - 48px)); max-height: none; margin: auto; padding: 0; border: 0; box-shadow: 0 30px 90px rgba(0, 0, 0, .4) }
+.sp-dialog[open] { display: flex; flex-direction: column; animation: sp-open .22s ease-out }
+.sp-dialog::backdrop { background: rgba(14, 18, 28, .62) }
+@keyframes sp-open { from { opacity: 0; transform: translateY(14px) } }
+.sp-head { display: flex; flex: none; align-items: center; gap: 20px; padding: 20px 24px; color: var(--sp-head-text); background: var(--sp-head-bg) }
+.sp-title { flex: 1; min-width: 0 }
+.sp-title b { display: block; font-size: 21px; font-weight: 600; line-height: 1.25 }
+.sp-title span { opacity: .78 }
+.sp-search { width: 290px; height: 42px; padding: 0 16px; border: 0; border-radius: 21px; color: #171920; background: #fff; font: inherit; line-height: 42px }
+span.sp-search { overflow: hidden; color: #5c6370; white-space: nowrap }
+.sp-close { display: grid; width: 42px; height: 42px; flex: none; place-items: center; padding: 0; border: 0; border-radius: 50%; color: inherit; background: rgba(128, 128, 128, .28); font-size: 24px; line-height: 1; cursor: pointer }
+.sp-close:hover { background: rgba(128, 128, 128, .5) }
+.sp-body { display: flex; min-height: 0; flex: 1 }
+.sp-groups { display: flex; width: 208px; flex: none; flex-direction: column; gap: 4px; overflow: auto; padding: 22px 0 22px 20px }
+.sp-group { display: flex; justify-content: space-between; gap: 10px; padding: 9px 14px; border: 0; border-radius: 10px; color: var(--sp-group-text); background: none; font: inherit; font-weight: 500; text-align: left; cursor: pointer }
+.sp-group:hover { background: rgba(128, 128, 128, .16) }
+.sp-group.is-active { color: var(--sp-accent-text); background: var(--sp-accent) }
+.sp-main { flex: 1; min-width: 0; overflow: auto; padding: 22px 24px 28px }
+.sp-grid { display: grid; grid-template-columns: repeat(var(--sp-columns), minmax(0, 1fr)); gap: 18px }
+.sp-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 0; border-radius: var(--sp-radius); color: var(--sp-card-text); background: var(--sp-card-bg); box-shadow: 0 1px 3px rgba(20, 30, 50, .16); font: inherit; text-align: left; transition: transform .18s, box-shadow .18s }
+button.sp-card { cursor: pointer }
+button.sp-card:hover { box-shadow: 0 0 0 3px var(--sp-accent), 0 12px 26px rgba(20, 30, 50, .2); transform: translateY(-3px) }
+.sp-box :is(button, input):focus-visible { outline: 3px solid var(--sp-accent); outline-offset: 2px }
+.sp-head :is(button, input):focus-visible { outline-color: var(--sp-head-text) }
+.sp-image { display: grid; width: 100%; flex: none; place-items: center; overflow: hidden; aspect-ratio: var(--sp-ratio); color: var(--sp-accent); background: var(--sp-image-bg); font-size: 34px; font-weight: 600 }
+.sp-image img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: var(--sp-fit); object-position: top }
+.sp-box .sp-image img { max-width: none }
+.sp-copy { display: block; padding: 14px 16px 17px }
+.sp-name { display: flex; align-items: flex-start; gap: 8px; color: var(--sp-card-title); font-size: 15px; font-weight: 600; line-height: 1.3 }
+.sp-name > span:last-child { min-width: 0; overflow-wrap: anywhere }
+.sp-number { flex: none; padding: 2px 7px; border-radius: 6px; color: var(--sp-accent-text); background: var(--sp-accent); font-size: 12px; line-height: 16px }
+.sp-text { display: block; margin-top: 6px; font-size: 13px }
+.sp-empty { margin: 40px 0; text-align: center }
+.sp-no-image .sp-image, .sp-no-text .sp-text, .sp-no-number .sp-number, .sp-no-search .sp-search, .sp-no-groups .sp-groups { display: none }
+@media (max-width: 1200px) { .sp-dialog .sp-grid { grid-template-columns: repeat(min(var(--sp-columns), 3), minmax(0, 1fr)) } }
+@media (max-width: 900px) {
+  .sp-dialog { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0 }
+  .sp-dialog .sp-head { flex-wrap: wrap; gap: 12px; padding: 14px 16px }
+  .sp-dialog .sp-search { width: 100%; order: 3; font-size: 16px }
+  .sp-dialog .sp-title span { display: none }
+  .sp-dialog .sp-body { flex-direction: column }
+  .sp-dialog .sp-groups { width: auto; flex-direction: row; padding: 12px 16px 0 }
+  .sp-dialog .sp-group { flex: none; white-space: nowrap }
+  .sp-dialog .sp-main { padding: 14px 16px 24px }
+  .sp-dialog .sp-grid { grid-template-columns: repeat(min(var(--sp-columns), 2), minmax(0, 1fr)); gap: 12px }
+}
+@media (max-width: 480px) { .sp-dialog .sp-grid { grid-template-columns: minmax(0, 1fr) } }
+@media (prefers-reduced-motion: reduce) { .sp-dialog[open], .sp-card { animation: none; transition: none } button.sp-card:hover { transform: none } }
+
+/* settings pages */
+.sp-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: start; gap: 6px 18px; margin: 0 0 14px }
+.sp-row > label { margin: 0; padding-top: 7px }
+.sp-row .help-block { margin: 6px 0 0 }
+.sp-check { display: block; margin: 7px 0; font-weight: 400 }
+.sp-color { display: flex; gap: 8px }
+.sp-color input[type=color] { width: 46px; height: 36px; flex: none; padding: 2px; border: 1px solid #b9c1cd; border-radius: 4px; background: #fff; cursor: pointer }
+.sp-color .form-control { max-width: 170px }
+.sp-group-name { margin-bottom: 6px }
+.sp-edit { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px }
+.sp-edit-image img { width: 100%; border: 1px solid rgba(128, 128, 128, .35); border-radius: 8px }
+.sp-table td { vertical-align: middle !important }
+.sp-thumb { width: 150px }
+.sp-thumb img { display: block; width: 128px; aspect-ratio: 16/10; border: 1px solid rgba(128, 128, 128, .35); border-radius: 5px; object-fit: cover; object-position: top }
+.sp-is-hidden .sp-thumb { opacity: .4 }
+.sp-design { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); align-items: start; gap: 24px }
+.sp-side { position: sticky; top: 70px }
+.sp-sample { zoom: .62 }
+.sp-sample .sp-group { cursor: default }
+@media (max-width: 1300px) { .sp-design, .sp-edit { grid-template-columns: minmax(0, 1fr) } .sp-side { position: static; order: -1 } .sp-edit-image { max-width: 380px } }
+@media (max-width: 600px) { .sp-row { grid-template-columns: minmax(0, 1fr) } }

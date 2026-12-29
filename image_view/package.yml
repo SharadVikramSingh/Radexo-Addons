@@ -1,0 +1,27 @@
+package: image_view
+version: '1.1.0'
+author: 'Redaxoagentur'
+supportpage: https://github.com/SharadVikramSingh/Radexo-Addons
+
+page:
+    title: 'translate:image_view_title'
+    perm: admin
+    icon: rex-icon fa-picture-o
+    pjax: false
+    subpages:
+        settings:
+            title: 'translate:image_view_settings'
+        help:
+            title: 'translate:image_view_help'
+            itemclass: pull-right
+
+requires:
+    redaxo: ^5.18
+    php: '>=8.1'
+
+default_config:
+    mode: small
+    size: 120
+    content: true
+    mediapool: true
+    other: false

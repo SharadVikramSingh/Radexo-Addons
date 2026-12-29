@@ -1,0 +1,36 @@
+/* Forms on the website. Colours can be changed with these variables in the stylesheet of the website. */
+.form-builder { --form-accent: #c9561d; --form-border: #8b909b; --form-error: #b3261e; --form-text: #171920; --form-help: #5a606c; display: grid; gap: 20px; color: var(--form-text); text-align: left }
+.form-builder-box { max-width: 820px; margin-inline: auto; padding: clamp(20px, 4vw, 40px); border-radius: 20px; background: #fff; box-shadow: 0 20px 60px #0b0d1214 }
+.form-builder-head { margin-bottom: 28px }
+.form-builder-head h2 { margin: 0 0 10px }
+.form-builder-head p { margin: 0 }
+.form-builder-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px }
+.form-builder-field { grid-column: 1 / -1; min-width: 0 }
+.form-builder-field.is-half { grid-column: auto }
+.form-builder-field > label:not(.form-builder-check), .form-builder-field legend { display: block; margin: 0 0 7px; padding: 0; color: inherit; font-size: 14px; font-weight: 650 }
+.form-builder-field fieldset { margin: 0; padding: 0; border: 0 }
+.form-builder-field :is(input:not([type=checkbox], [type=radio]), select, textarea) { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid var(--form-border); border-radius: 9px; color: inherit; background: #fff; font: inherit; font-size: 16px }
+.form-builder-field textarea { min-height: 140px; line-height: 1.5; resize: vertical }
+.form-builder-field input[type=file] { padding: 9px }
+.form-builder-field input::file-selector-button { margin-right: 12px; padding: 7px 14px; border: 0; border-radius: 7px; background: #e9ecf1; color: inherit; font: inherit; font-size: 14px; cursor: pointer }
+.form-builder :is(input, select, textarea, button, a):focus-visible { outline: 3px solid var(--form-accent); outline-offset: 2px }
+.form-builder-check { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 8px; font-size: 15px; line-height: 1.5; cursor: pointer }
+.form-builder-check input { width: 20px; height: 20px; flex: 0 0 20px; margin: 1px 0 0; accent-color: var(--form-accent) }
+.form-builder-check a { text-decoration: underline }
+.form-builder-star, .form-builder-error { color: var(--form-error) }
+.form-builder-help, .form-builder-error { margin: 6px 0 0; font-size: 13px; line-height: 1.45 }
+.form-builder-help { color: var(--form-help) }
+.form-builder-error { font-weight: 600 }
+.form-builder-error[hidden] { display: none }
+.form-builder [aria-invalid=true]:is(input:not([type=checkbox]), select, textarea) { border-color: var(--form-error); box-shadow: 0 0 0 1px var(--form-error) }
+.form-builder-field.is-info p { margin: 4px 0 0 }
+.form-builder-status:empty { display: none }
+.form-builder-status { outline: 0; scroll-margin-top: 130px }
+.form-builder { scroll-margin-top: 130px }
+.form-builder-message { padding: 14px 16px; border-radius: 10px; font-size: 15px; line-height: 1.5 }
+.form-builder-message.is-success { background: #e2f4e5; color: #14532d }
+.form-builder-message.is-error { background: #fde8e6; color: #8a1c14 }
+.form-builder-submit { justify-self: start; cursor: pointer }
+.form-builder-submit[disabled] { opacity: .65; cursor: wait }
+.form-builder-extra { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+@media (max-width: 600px) { .form-builder-field.is-half { grid-column: 1 / -1 } .form-builder-submit { justify-self: stretch } }
